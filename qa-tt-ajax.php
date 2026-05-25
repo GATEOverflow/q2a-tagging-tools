@@ -25,6 +25,12 @@ class qa_tagging_tools_ajax
 			return;
 
 		$synonyms = qa_tt_helper::synonyms_to_array(qa_tt_helper::get_tag_synonyms());                      //qa_opt('tagging_tools_synonyms'));
+		
+		$cycles = $this -> detectCycles($synonyms);
+		if($cycles) {
+	#		return array ( "error" => "Cyclic dependency");
+		}
+
 		$from = [];
 		foreach ($synonyms as $syn) {
 			$from[] = "'" . qa_db_escape_string($syn['from']) . "'";
@@ -57,7 +63,7 @@ class qa_tagging_tools_ajax
 		$result = qa_db_query_sub($sql);
 		$questions = qa_db_read_all_assoc($result);
 
-		//qa_suspend_event_reports(true); // avoid infinite loop
+		qa_suspend_event_reports(true); // avoid infinite loop
 		$userid = qa_get_logged_in_userid();
 		foreach ($questions as $q) {
 			$oldtags = qa_tagstring_to_tags(@$q['tags']);
@@ -76,11 +82,65 @@ class qa_tagging_tools_ajax
 			}
 			//$this->qa_post_set_content($q['postid'], null, null, null, $newtags, null, null, $userid);
 		}
-		//qa_suspend_event_reports(false);
+		qa_suspend_event_reports(false);
 
 
 		echo $count['total'];
 	}
+
+	function detectCycles(array $synonyms)
+	{
+		// Build adjacency list
+		$graph = [];
+		foreach ($synonyms as $pair) {
+			$a = $pair['from'];
+			$b = $pair['to'];
+			
+			if ($b === "") continue; // ignore empty target
+
+			$graph[$a][] = $b;
+			if (!isset($graph[$b])) $graph[$b] = []; // ensure node exists
+		}
+
+		$visited = [];
+		$stack   = [];
+		$cycles  = [];
+
+		// DFS helper
+		$dfs = function($node, $path) use (&$dfs, &$graph, &$visited, &$stack, &$cycles) {
+			$visited[$node] = true;
+			$stack[$node] = true;
+			$path[] = $node;
+
+			foreach ($graph[$node] as $neighbor) {
+
+				if (!isset($visited[$neighbor])) {
+					// continue DFS
+					$dfs($neighbor, $path);
+
+				} elseif (!empty($stack[$neighbor])) {
+					// cycle found → extract cycle path
+					$cycleStart = array_search($neighbor, $path);
+					if ($cycleStart !== false) {
+						$cycle = array_slice($path, $cycleStart);
+						$cycles[] = $cycle;
+					}
+				}
+			}
+
+			unset($stack[$node]);
+		};
+
+		// Run DFS from all nodes
+		foreach ($graph as $node => $_) {
+			if (!isset($visited[$node])) {
+				$dfs($node, []);
+			}
+		}
+
+		return $cycles;
+	}
+
 	private function rename_exam_tags($synonyms) {
 		//for exams
 		// get some exam posts to edit
