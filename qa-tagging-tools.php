@@ -129,6 +129,40 @@ class qa_tagging_tools
                 )';
         }
 
+		$full = qa_db_add_table_prefix('tag_hierarchy');
+		if (!in_array(strtolower($full), $tableslc, true)) {
+			$queries[] =
+				'CREATE TABLE IF NOT EXISTS ^tag_hierarchy (
+					parent_wordid INT UNSIGNED NOT NULL,
+					child_wordid INT UNSIGNED NOT NULL,
+					PRIMARY KEY (child_wordid, parent_wordid),
+					KEY parent_wordid (parent_wordid)
+				) ENGINE=InnoDB';
+		}
+
+		$full = qa_db_add_table_prefix('tag_types');
+		if (!in_array(strtolower($full), $tableslc, true)) {
+			$queries[] =
+				'CREATE TABLE IF NOT EXISTS ^tag_types (
+					wordid INT UNSIGNED NOT NULL,
+					tag_type ENUM("subject", "auxiliary", "unclassified") NOT NULL,
+					source VARCHAR(24) NOT NULL DEFAULT "admin",
+					PRIMARY KEY (wordid)
+				) ENGINE=InnoDB';
+		}
+
+		$full = qa_db_add_table_prefix('tag_descriptions');
+		if (!in_array(strtolower($full), $tableslc, true)) {
+			$queries[] =
+				'CREATE TABLE IF NOT EXISTS ^tag_descriptions (
+					wordid INT UNSIGNED NOT NULL,
+					description VARCHAR(500) NOT NULL,
+					source VARCHAR(24) NOT NULL DEFAULT "manual",
+					updated DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+					PRIMARY KEY (wordid)
+				) ENGINE=InnoDB';
+		}
+
         return $queries;
     }
 
@@ -147,6 +181,8 @@ class qa_tagging_tools
 			return 100;
 		case 'tagging_tools_redirect':
 			return 0;
+		case 'tagging_tools_manage_level':
+			return QA_USER_LEVEL_MODERATOR;
 		}
 	}
 
@@ -195,6 +231,11 @@ class qa_tagging_tools
 			qa_opt('tagging_tools_prevent', (int) qa_post_text('tagging_tools_prevent'));
 			qa_opt('tagging_tools_rep', (int) qa_post_text('tagging_tools_rep'));
 			qa_opt('tagging_tools_redirect', (int) qa_post_text('tagging_tools_redirect'));
+			$manageLevel = (int)qa_post_text('tagging_tools_manage_level');
+			if (!in_array($manageLevel, [QA_USER_LEVEL_MODERATOR, QA_USER_LEVEL_ADMIN, QA_USER_LEVEL_SUPER], true)) {
+				$manageLevel = QA_USER_LEVEL_MODERATOR;
+			}
+			qa_opt('tagging_tools_manage_level', $manageLevel);
 
 			$savedMsg = '<div id="tagging_tools_recalc">' . qa_lang_html('admin/options_saved') . '</div>';
 
@@ -273,6 +314,17 @@ class qa_tagging_tools
 					'tags' => 'name="tagging_tools_redirect" id="tagging_tools_redirect"',
 					'value' => qa_opt('tagging_tools_redirect'),
 					'type' => 'checkbox',
+				],
+				[
+					'label' => 'Who can use tag rename and AI tools?',
+					'tags' => 'name="tagging_tools_manage_level"',
+					'value' => (int)(qa_opt('tagging_tools_manage_level') ?: QA_USER_LEVEL_MODERATOR),
+					'options' => [
+						QA_USER_LEVEL_MODERATOR => 'Moderators and above',
+						QA_USER_LEVEL_ADMIN => 'Administrators and above',
+						QA_USER_LEVEL_SUPER => 'Super administrators only',
+					],
+					'type' => 'select',
 				],
 				[
 					'style' => 'tall',

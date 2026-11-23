@@ -1,0 +1,398 @@
+.qa-tt-tag-search,
+.qa-tt-parent-editor {
+	margin: 16px 0;
+	padding: 14px;
+	border: 1px solid #d5d9e0;
+	border-radius: 4px;
+}
+
+.qa-tt-tag-tools,
+.qa-tt-profile-exam {
+	margin: 16px 0;
+	padding: 14px;
+	border: 1px solid #d5d9e0;
+	border-radius: 4px;
+}
+
+.qa-tt-tag-tools form,
+.qa-tt-profile-exam form {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 10px 0;
+}
+
+.qa-tt-tag-tools textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 700px;
+	padding: 8px;
+}
+
+.qa-tt-tag-tools input[type="text"],
+.qa-tt-profile-exam select {
+	min-height: 38px;
+	padding: 6px 9px;
+}
+
+.qa-tt-tag-tools-status,
+.qa-tt-rename-status {
+	flex-basis: 100%;
+	min-height: 1.3em;
+}
+
+.qa-tt-subject-description {
+	margin: 10px 0;
+	padding: 10px 12px;
+	border-left: 3px solid #2869a6;
+	background: #f3f7fb;
+}
+
+.qa-tt-tag-children {
+	margin: 16px 0;
+	padding-top: 10px;
+	border-top: 1px solid #d5d9e0;
+}
+
+.qa-tt-tag-children ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.qa-tt-tag-children li {
+	padding: 6px 9px;
+	border: 1px solid #d5d9e0;
+	border-radius: 4px;
+	background: #f7f9fc;
+}
+
+.qa-tt-child-count {
+	color: #667085;
+	font-size: 0.9em;
+}
+
+.qa-tt-child-book-link {
+	font-size: 0.9em;
+}
+
+.qa-tt-tag-hierarchy-link {
+	margin: 12px 0;
+}
+
+[data-theme="dark"] .qa-tt-subject-description {
+	border-left-color: #8ab4f8;
+	background: #23272e;
+	color: #e2e6ed;
+}
+
+[data-theme="dark"] .qa-tt-tag-children {
+	border-top-color: #444a54;
+}
+
+[data-theme="dark"] .qa-tt-tag-children li {
+	border-color: #454c56;
+	background: #252a32;
+}
+
+[data-theme="dark"] .qa-tt-tag-children a,
+[data-theme="dark"] .qa-tt-tag-hierarchy-link a {
+	color: #9dc1ff;
+}
+
+[data-theme="dark"] .qa-tt-child-count {
+	color: #b6beca;
+}
+
+[data-theme="dark"] .qa-tt-view-switch {
+	border-color: #454c56;
+	background: #252a32;
+}
+
+[data-theme="dark"] .qa-tt-view-switch a {
+	color: #c4ccd7;
+}
+
+[data-theme="dark"] .qa-tt-view-switch a.is-active {
+	background: #383f49;
+	color: #b6d2ff;
+}
+
+[data-theme="dark"] .qa-tt-topic-node {
+	border-left-color: #454c56;
+}
+
+[data-theme="dark"] .qa-tt-topic-row:hover {
+	background: #252a32;
+}
+
+[data-theme="dark"] .qa-tt-topic-count,
+[data-theme="dark"] .qa-tt-topic-description {
+	color: #b6beca;
+}
+
+[data-theme="dark"] .qa-tt-topic-tag,
+[data-theme="dark"] .qa-tt-topic-notes {
+	color: #9dc1ff;
+}
+
+.qa-tt-tag-search > label,
+.qa-tt-parent-editor > h2,
+.qa-tt-parent-editor > p,
+.qa-tt-parent-editor form > label {
+	display: block;
+	margin: 0 0 8px;
+}
+
+.qa-tt-search-input {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	min-height: 40px;
+	padding: 8px 10px;
+}
+
+.qa-tt-search-results {
+	position: relative;
+	z-index: 3;
+	width: 100%;
+	max-width: 520px;
+	background: #fff;
+}
+
+.qa-tt-search-result {
+	display: block;
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #d5d9e0;
+	border-top: 0;
+	background: #fff;
+	color: #202b3c;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.qa-tt-search-result:hover,
+.qa-tt-search-result:focus {
+	background: #eef4fa;
+}
+
+.qa-tt-hierarchy-link {
+	display: inline-block;
+	margin: 10px 0 0;
+}
+
+.qa-tt-parent-selected {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 10px 0;
+}
+
+.qa-tt-parent-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 8px;
+	border: 1px solid #b8c2ce;
+	border-radius: 4px;
+	background: #f5f7fa;
+}
+
+.qa-tt-parent-chip button {
+	padding: 2px 5px;
+}
+
+.qa-tt-graph-intro,
+.qa-tt-graph-empty {
+	margin: 12px 0;
+}
+
+.qa-tt-graph-filter {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 14px 0;
+	padding: 10px 12px;
+	border: 1px solid #d5d9e0;
+	border-radius: 4px;
+	background: #f7f9fc;
+}
+
+.qa-tt-graph-filter label {
+	font-weight: 600;
+}
+
+.qa-tt-graph-filter select {
+	min-width: 220px;
+	min-height: 38px;
+	padding: 6px 9px;
+}
+
+.qa-tt-graph-filter button {
+	min-height: 38px;
+	padding: 6px 12px;
+}
+
+.qa-tt-graph-reset {
+	margin-left: 4px;
+}
+
+.qa-tt-view-switch {
+	display: inline-flex;
+	gap: 2px;
+	margin: 8px 0 12px;
+	padding: 3px;
+	border: 1px solid #cbd3dd;
+	border-radius: 4px;
+	background: #f3f5f8;
+}
+
+.qa-tt-view-switch a {
+	display: inline-block;
+	padding: 6px 12px;
+	border-radius: 3px;
+	color: #334155;
+	text-decoration: none;
+}
+
+.qa-tt-view-switch a.is-active {
+	background: #fff;
+	color: #174f84;
+	box-shadow: 0 1px 2px rgb(25 40 60 / 16%);
+}
+
+.qa-tt-topic-toc {
+	margin: 12px 0 20px;
+}
+
+.qa-tt-topic-tree {
+	margin: 0;
+	padding-left: 22px;
+	list-style: none;
+}
+
+.qa-tt-topic-toc > .qa-tt-topic-tree {
+	padding-left: 0;
+}
+
+.qa-tt-topic-node {
+	margin: 3px 0;
+	padding: 2px 0 2px 12px;
+	border-left: 1px solid #d5d9e0;
+}
+
+.qa-tt-topic-row {
+	display: grid;
+	grid-template-columns: minmax(150px, max-content) auto auto;
+	align-items: baseline;
+	justify-content: start;
+	gap: 6px 10px;
+	padding: 5px 8px;
+	border-radius: 3px;
+}
+
+.qa-tt-topic-row:hover {
+	background: #f3f7fb;
+}
+
+.qa-tt-topic-tag {
+	font-weight: 600;
+}
+
+.qa-tt-topic-count,
+.qa-tt-topic-description {
+	color: #667085;
+	font-size: 0.9em;
+}
+
+.qa-tt-topic-notes {
+	font-size: 0.9em;
+}
+
+.qa-tt-topic-cycle {
+	color: #b3261e;
+}
+
+.qa-tt-auxiliary-tags {
+	margin: 22px 0;
+	padding-top: 14px;
+	border-top: 1px solid #d5d9e0;
+}
+
+.qa-tt-auxiliary-tags ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 10px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.qa-tt-auxiliary-tags li {
+	padding: 5px 9px;
+	border: 1px solid #b68333;
+	border-radius: 4px;
+	background: #fff6e5;
+}
+
+.qa-tt-auxiliary-tags a {
+	color: #65430e;
+}
+
+.qa-tt-graph-wrap {
+	overflow: auto;
+	margin: 16px 0;
+	border: 1px solid #d5d9e0;
+	background: #fff;
+}
+
+.qa-tt-graph {
+	display: block;
+	max-width: none;
+}
+
+.qa-tt-graph-edge {
+	fill: none;
+	stroke: #667085;
+	stroke-width: 2;
+}
+
+.qa-tt-graph-node rect {
+	fill: #f7f9fc;
+	stroke: #667085;
+	stroke-width: 1.5;
+}
+
+.qa-tt-graph-node:hover rect,
+.qa-tt-graph-node:focus rect {
+	fill: #e8f1fa;
+	stroke: #2869a6;
+}
+
+.qa-tt-graph-node text {
+	fill: #202b3c;
+	font: 14px sans-serif;
+}
+
+.qa-tt-graph-node .qa-tt-graph-count {
+	fill: #5b6675;
+	font-size: 11px;
+}
+
+.qa-tt-graph-node .qa-tt-graph-type {
+	fill: #2869a6;
+	font-size: 10px;
+}
+
+.qa-tt-book-node-link text {
+	fill: #2869a6;
+	font: 11px sans-serif;
+	text-decoration: underline;
+}
