@@ -280,16 +280,27 @@ class qa_tt_helper
 
 	public static function get_preferred_exam()
 	{
+		$options = self::preferred_exam_options();
+		$default = (string)key($options);
 		if (!qa_is_logged_in()) {
-			return 'gate';
+			return $default;
 		}
 		require_once QA_INCLUDE_DIR . 'db/metas.php';
-		$exam = qa_db_usermeta_get((int)qa_get_logged_in_userid(), 'tagging_tools_preferred_exam') ?: 'gate';
-		return isset(self::preferred_exam_options()[$exam]) ? $exam : 'gate';
+		$exam = qa_db_usermeta_get((int)qa_get_logged_in_userid(), 'tagging_tools_preferred_exam');
+		return isset($options[$exam]) ? $exam : $default;
 	}
 
 	public static function preferred_exam_options()
 	{
+		if (QA_MYSQL_TABLE_PREFIX !== 'qa_') {
+			$books = [];
+			if (function_exists('qa_book_get')) {
+				foreach (array_filter(array_map('trim', explode("\n", (string)qa_book_get('book_viewer_allowed_books')))) as $path) {
+					$books[] = basename($path, '.html');
+				}
+			}
+			return ['site' => ['label' => qa_opt('site_title'), 'books' => $books]];
+		}
 		return [
 			'gate' => [
 				'label' => 'GATE CSE',

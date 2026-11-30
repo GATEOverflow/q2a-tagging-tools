@@ -198,11 +198,8 @@ class qa_html_theme_layer extends qa_html_theme_base
 	{
 		require_once QA_INCLUDE_DIR . 'db/metas.php';
 		$userid = (int)qa_get_logged_in_userid();
-		$selected = qa_db_usermeta_get($userid, 'tagging_tools_preferred_exam') ?: 'gate';
+		$selected = qa_tt_helper::get_preferred_exam();
 		$options = qa_tt_helper::preferred_exam_options();
-		if (!isset($options[$selected])) {
-			$selected = 'gate';
-		}
 
 		$html = '<section class="qa-tt-profile-exam"><form action="' . qa_path_html('tag-profile-preference') . '" method="post">'
 			. '<h2>Preferred exam book</h2>'
