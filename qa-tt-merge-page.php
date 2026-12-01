@@ -90,7 +90,7 @@ class qa_tt_merge_page
     {
         set_time_limit(300);
 
-        $apiKey = qa_opt('openai_gemini_api_key');
+        $apiKey = qa_tt_helper::gemini_api_key();
         if (empty($apiKey)) {
             return ['count' => 0, 'error' => 'Gemini API key not configured (openai_gemini_api_key)'];
         }
@@ -384,7 +384,7 @@ class qa_tt_merge_page
     {
         set_time_limit(600);
 
-        $apiKey = qa_opt('openai_gemini_api_key');
+        $apiKey = qa_tt_helper::gemini_api_key();
         if (empty($apiKey)) {
             return ['count' => 0, 'error' => 'Gemini API key not configured'];
         }

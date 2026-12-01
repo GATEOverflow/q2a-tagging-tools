@@ -315,7 +315,7 @@ class qa_tt_helper
 
 	public static function generate_tag_ai_suggestion(string $tag): array
 	{
-		$apiKey = qa_opt('openai_gemini_api_key');
+		$apiKey = self::gemini_api_key();
 		if (!$apiKey) {
 			return ['error' => 'AI suggestions are unavailable because no Gemini API key is configured.'];
 		}
@@ -426,7 +426,7 @@ class qa_tt_helper
 
 	public static function generate_tag_descriptions_batch(array $items): array
 	{
-		$apiKey = qa_opt('openai_gemini_api_key');
+		$apiKey = self::gemini_api_key();
 		if (!$apiKey) {
 			return ['error' => 'Gemini API key is not configured.'];
 		}
@@ -495,6 +495,16 @@ class qa_tt_helper
 			$results[$tag] = $text;
 		}
 		return ['descriptions' => $results];
+	}
+
+	public static function gemini_api_key()
+	{
+		$key = qa_opt('openai_gemini_api_key');
+		if (empty($key) && QA_MYSQL_TABLE_PREFIX !== 'qa_') {
+			// network sites share the main site's key
+			$key = qa_db_read_one_value(qa_db_query_raw("SELECT content FROM qa_options WHERE title='openai_gemini_api_key'"), true);
+		}
+		return (string)$key;
 	}
 
 	public static function get_tag_synonyms()
