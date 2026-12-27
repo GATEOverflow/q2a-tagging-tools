@@ -19,7 +19,6 @@ class qa_html_theme_layer extends qa_html_theme_base
 		$showTagToolsUi = $this->template === 'tags'
 			|| $this->template === 'tag'
 			|| (qa_request_part(0) === 'tag-edit' && qa_tt_helper::can_manage_tag_tools())
-			|| $isOwnProfile
 			|| qa_request() === 'tag-hierarchy';
 		if ($showTagToolsUi) {
 			$css = file_get_contents(QA_HTML_THEME_LAYER_DIRECTORY . '/tag-hierarchy.css');
@@ -81,10 +80,6 @@ class qa_html_theme_layer extends qa_html_theme_base
 				$tagContent['custom_tag_children'] = $tagChildren;
 			}
 			$content = $tagContent + $content;
-		} elseif ($this->template === 'user'
-			&& qa_is_logged_in()
-			&& strcasecmp((string)qa_request_part(1), (string)qa_get_logged_in_handle()) === 0) {
-			$content = ['custom_tag_exam_preference' => $this->preferredExamMarkup()] + $content;
 		}
 
 		qa_html_theme_base::main_parts($content);
@@ -194,23 +189,46 @@ class qa_html_theme_layer extends qa_html_theme_base
 		return $html . '</section>';
 	}
 
-	private function preferredExamMarkup()
+	public function doctype()
+	{
+		if ($this->template === 'account' && qa_is_logged_in()) {
+			$this->content['form_tt_preferred_exam'] = $this->preferredExamForm();
+		}
+
+		qa_html_theme_base::doctype();
+	}
+
+	private function preferredExamForm()
 	{
 		require_once QA_INCLUDE_DIR . 'db/metas.php';
-		$userid = (int)qa_get_logged_in_userid();
 		$selected = qa_tt_helper::get_preferred_exam();
-		$options = qa_tt_helper::preferred_exam_options();
 
-		$html = '<section class="qa-tt-profile-exam"><form action="' . qa_path_html('tag-profile-preference') . '" method="post">'
-			. '<h2>Preferred exam book</h2>'
-			. '<input type="hidden" name="code" value="' . qa_html(qa_get_form_security_code('tag-profile-preference')) . '">'
-			. '<label for="qa-tt-profile-exam">Link topic tags to</label>'
-			. '<select id="qa-tt-profile-exam" name="preferred_exam">';
-		foreach ($options as $key => $option) {
-			$html .= '<option value="' . qa_html($key) . '"' . ($key === $selected ? ' selected' : '') . '>'
-				. qa_html($option['label']) . '</option>';
+		$options = [];
+		foreach (qa_tt_helper::preferred_exam_options() as $key => $option) {
+			$options[$key] = qa_html($option['label']);
 		}
-		return $html . '</select><button type="submit" name="save_preferred_exam" value="1">Save</button></form></section>';
+
+		return [
+			'tags' => 'method="post" action="' . qa_path_html('tag-profile-preference') . '"',
+			'style' => 'wide',
+			'title' => 'Preferred exam book',
+			'fields' => [
+				[
+					'type' => 'select',
+					'label' => 'Link topic tags to',
+					'tags' => 'name="preferred_exam"',
+					'options' => $options,
+					'value' => $options[$selected] ?? '',
+				],
+			],
+			'buttons' => [
+				['label' => qa_lang_html('admin/save_options_button')],
+			],
+			'hidden' => [
+				'code' => qa_get_form_security_code('tag-profile-preference'),
+				'save_preferred_exam' => '1',
+			],
+		];
 	}
 
 	private function tagSearchMarkup()

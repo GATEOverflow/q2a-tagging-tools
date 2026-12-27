@@ -80,7 +80,7 @@ class qa_tt_hierarchy_page
 			return $this->access_denied();
 		}
 		if (!qa_check_form_security_code('tag-profile-preference', qa_post_text('code'))) {
-			return $this->render_page('The form expired. Reload your profile and try again.');
+			return $this->render_page('The form expired. Reload your account page and try again.');
 		}
 		$exam = qa_post_text('preferred_exam');
 		$options = qa_tt_helper::preferred_exam_options();
@@ -89,7 +89,7 @@ class qa_tt_hierarchy_page
 		}
 		require_once QA_INCLUDE_DIR . 'db/metas.php';
 		qa_db_usermeta_set((int)qa_get_logged_in_userid(), 'tagging_tools_preferred_exam', $exam);
-		qa_redirect('user/' . qa_get_logged_in_handle());
+		qa_redirect('account');
 	}
 
 	private function save_tag_description()
