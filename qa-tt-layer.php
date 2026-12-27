@@ -12,6 +12,18 @@ class qa_html_theme_layer extends qa_html_theme_base
 	public function head_script()
 	{
 		qa_html_theme_base::head_script();
+		if ($this->template === 'account') {
+			$this->output_raw('<style>
+				.qa-part-form-tt-preferred-exam::after {
+					content: "";
+					display: block;
+					clear: both;
+					height: 18px;
+					margin: 24px 0;
+					background: repeating-linear-gradient(135deg, #dcdce8 0, #dcdce8 8px, transparent 8px, transparent 16px);
+				}
+			</style>');
+		}
 
 		$isOwnProfile = $this->template === 'user'
 			&& qa_is_logged_in()
